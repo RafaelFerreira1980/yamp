@@ -166,3 +166,31 @@ nav .support{border:0;background:none;padding:0;gap:5px;color:#c2d0e5}
   #mainNav a:not(.get):hover{background:#cce6ff1a}
   .hamburger[aria-expanded=true] path{d:path("M5 5L19 19M5 19L19 5")}
 }
+
+/* Cyan glass and amber playback accents */
+body:has(.hero){
+  background:radial-gradient(ellipse 50% 550px at 31% 150px,#00669b48,transparent),
+    radial-gradient(ellipse 36% 450px at 75% 200px,#f79b1914,transparent),#060f1e;
+}
+.hero{padding-block:clamp(30px,3vw,48px) 28px}
+.hero h1{margin:16px 0}
+.hero h1 span{
+  display:flex;justify-content:center;align-items:center;gap:.18em;
+  font-size:clamp(58px,6vw,86px);line-height:1.14;letter-spacing:-.065em;
+  background:linear-gradient(#fff 20%,#c6eeff 55%,#67caff);
+  background-clip:text;padding-right:.09em;
+}
+.hero h1 img{width:1.38em;height:auto;filter:drop-shadow(0 5px 16px #00aeff33)}
+.hero h1 em{margin-top:.12em;font-size:clamp(25px,3.1vw,44px)}
+.wave svg{width:clamp(0px,50vw - 310px,540px);opacity:.78;stroke-width:3}
+.switch button[aria-pressed=true]{
+  background:linear-gradient(#97eaff,#44c5ff 50%,#25b6fb 51%,#66dfff);
+  color:#04243e;box-shadow:inset 0 1px white,0 0 16px #00aaff26;
+}
+.display{background:linear-gradient(120deg,#59d5ff66,#284965 36%,#172835 72%,#ffbc4c70);border-color:#94c6ec52}
+#install picture{background:transparent}
+#install picture img{background:transparent}
+@media(max-width:480px){
+  .lead{font-size:16px;text-wrap:balance}
+  .release{font-size:12px;gap:5px}
+}
