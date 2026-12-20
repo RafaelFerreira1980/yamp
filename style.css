@@ -44,7 +44,7 @@ h2{font-size:clamp(32px,3.5vw,45px)}
 .features div:nth-child(2n) svg{color:#ffbf59}
 h3{font-size:21px;margin:13px 0 10px;letter-spacing:-.025em}
 .features p,.closing p,article p{color:var(--muted)}
-.closing{background:#0b2444;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;border-radius:20px;border:1px solid #264769}
+.closing{background:#0a2b55;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;border-radius:20px;border:1px solid #264769}
 .closing div{padding:42px 0 42px 42px}
 .closing h2{font-size:clamp(26px,2.25vw,34px)}
 .closing p{margin:16px 0 22px;max-width:48ch}
@@ -188,7 +188,7 @@ body:has(.hero){
   color:#04243e;box-shadow:inset 0 1px white,0 0 16px #00aaff26;
 }
 .display{background:linear-gradient(120deg,#59d5ff66,#284965 36%,#172835 72%,#ffbc4c70);border-color:#94c6ec52}
-#install picture{background:transparent}
+#install picture{background:transparent;mask-image:none;align-self:center;height:auto;aspect-ratio:5/2;width:100%}
 #install picture img{background:transparent}
 @media(max-width:480px){
   .lead{font-size:16px;text-wrap:balance}
