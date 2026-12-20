@@ -132,3 +132,6 @@ nav .support{border:0;background:none;padding:0;gap:5px;color:#c2d0e5}
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
   header{background:linear-gradient(115deg,#142b49a6,#07132194);-webkit-backdrop-filter:blur(23px) saturate(155%);backdrop-filter:blur(23px) saturate(155%)}
 }
+
+.hero h1 span{display:block}
+.hero h1 em{display:block;margin-top:.32em;color:#ffcf7d;font:italic clamp(24px,3.1vw,44px)/1.15 Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
