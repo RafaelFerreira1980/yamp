@@ -130,7 +130,9 @@ nav .support{border:0;background:none;padding:0;gap:5px;color:#c2d0e5}
 @media(max-height:420px){header{height:52px}html{scroll-padding-top:60px}}
 
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
-  header{background:linear-gradient(115deg,#142b49a6,#07132194);-webkit-backdrop-filter:blur(23px) saturate(155%);backdrop-filter:blur(23px) saturate(155%)}
+  /* Keep the navigation outside the header's backdrop filter. */
+  header{background:transparent}
+  header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,#142b49a6,#07132194);-webkit-backdrop-filter:blur(23px) saturate(155%);backdrop-filter:blur(23px) saturate(155%)}
 }
 
 .hero h1 span{display:block}
@@ -150,9 +152,17 @@ nav .support{border:0;background:none;padding:0;gap:5px;color:#c2d0e5}
   header > .get{white-space:nowrap}
   header:has(.hamburger[hidden]){flex-wrap:wrap;height:auto;padding-block:10px}
   .hamburger[hidden]+nav{flex-wrap:wrap}
-  .hamburger:not([hidden])+nav{display:none;position:absolute;right:4%;top:calc(100% + 6px);width:min(300px,92vw);max-height:calc(100dvh - 94px);overflow:auto;flex-direction:column;align-items:stretch;gap:3px;padding:9px;border-radius:14px;border:1px solid #86bdff52;background:#0d203af7;box-shadow:0 16px 40px #0008}
-  .hamburger:not([hidden])[aria-expanded=true]+nav{display:flex}
-  #mainNav a{padding:11px 14px;font-size:16px;border-radius:8px}
-  #mainNav a:not(.get):hover{background:#203f65}
+  .hamburger:not([hidden])+nav{display:flex;position:absolute;right:4%;top:calc(100% + 6px);width:min(300px,92%);max-height:calc(100dvh - 94px);overflow:auto;flex-direction:column;align-items:stretch;gap:3px;padding:9px;border-radius:14px;border:1px solid #cce6ff38;
+    background:#0d203af7;box-shadow:inset 0 1px #ffffff14,0 16px 40px #020a1859;
+    visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-7px);
+    transition:opacity 180ms ease,transform 180ms ease,visibility 0s linear 180ms}
+  @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+    .hamburger:not([hidden])+nav{background:linear-gradient(115deg,#142b49bc,#071321a8);
+      -webkit-backdrop-filter:blur(23px) saturate(155%);backdrop-filter:blur(23px) saturate(155%)}
+  }
+  .hamburger:not([hidden])[aria-expanded=true]+nav{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition-delay:0s}
+  @media(prefers-reduced-motion:reduce){.hamburger:not([hidden])+nav{transition:none}}
+  #mainNav a{color:#eef6ff;padding:11px 14px;font-size:16px;border-radius:8px}
+  #mainNav a:not(.get):hover{background:#cce6ff1a}
   .hamburger[aria-expanded=true] path{d:path("M5 5L19 19M5 19L19 5")}
 }
