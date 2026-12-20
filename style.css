@@ -8,7 +8,7 @@ header{height:78px;gap:24px;border-bottom:1px solid #a3caff21;font-size:15px;fon
 nav{gap:36px}
 a{color:inherit;text-decoration:none}
 a:hover{color:var(--sky)}
-nav a,footer,header>a:not(.brand){color:#c2d0e5}
+nav a,footer{color:#c2d0e5}
 svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .support{border:1px solid #3a506d;background:#12233a;border-radius:9px;gap:10px;padding:7px 15px;color:#f5f9ff}
 .support svg{width:15px}
@@ -117,12 +117,12 @@ nav .support{border:0;background:none;padding:0;gap:5px;color:#c2d0e5}
 .availability b{color:#e0ebff}
 #install picture img{object-fit:contain}
 #install picture{background:#07152e}
-@media(max-width:900px){nav{gap:16px}nav .get{padding:9px 13px}}
+@media(max-width:900px){nav{gap:16px}header > .get{padding:9px 13px}}
 
 @media(max-width:680px){
   html{scroll-padding-top:76px}
 
-  nav .get{font-size:14px;padding:8px 12px;gap:5px}
+  header > .get{font-size:14px;padding:8px 12px;gap:5px}
   .closing .get{font-size:15px;padding-inline:12px}
 }
 
@@ -143,6 +143,8 @@ nav .support{border:0;background:none;padding:0;gap:5px;color:#c2d0e5}
 .share span{color:#ffcf7d;font-size:22px;line-height:1}
 .share a:hover,.share button:hover,.hamburger:hover{background:#244a79}
 @media(max-width:800px){
+  .hamburger{order:1;flex:none}
+  header > .get{white-space:nowrap}
   header:has(.hamburger[hidden]){flex-wrap:wrap;height:auto;padding-block:10px}
   .hamburger[hidden]+nav{flex-wrap:wrap}
   .hamburger:not([hidden])+nav{display:none;position:absolute;right:4%;top:calc(100% + 6px);width:min(300px,92vw);max-height:calc(100dvh - 94px);overflow:auto;flex-direction:column;align-items:stretch;gap:3px;padding:9px;border-radius:14px;border:1px solid #86bdff52;background:#0d203af7;box-shadow:0 16px 40px #0008}
