@@ -7,6 +7,10 @@
   <title>yAmp — Playlist manager for YouTube</title>
   <meta name="description" content="Browse, organize and play your YouTube playlists in a classic desktop player for Chrome. Add personal notes, half-heart ratings and a queue.">
   <meta name="theme-color" content="#080f1e">
+  <meta property="og:title" content="yAmp — For those who remember.">
+  <meta property="og:description" content="A classic desktop player for your YouTube playlists. Browse, organize and watch in one Chrome window.">
+  <meta property="og:url" content="https://rafaelferreira1980.github.io/yamp/">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://rafaelferreira1980.github.io/yamp/assets/promo-marquee.png">
   <link rel="icon" href="./icon128.png">
   <link rel="stylesheet" href="./style.css">
@@ -15,7 +19,8 @@
 <body>
 <header>
   <a class="brand" href="./"><img src="./icon128.png" width="48" height="48" alt="">yAmp</a>
-  <nav aria-label="Main">
+  <button class="hamburger" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <nav id="mainNav" aria-label="Main">
     <a href="#screens">Screenshots</a><a href="#features">Features</a><a href="./privacy/">Privacy</a>
     <a class="support" href="https://github.com/RafaelFerreira1980/yamp/issues">Support <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     <a class="get" href="#install"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9M3.5 7l5.1 7M15.5 14l-4 8"/></svg>Get yAmp</a>
@@ -61,6 +66,10 @@
       <a href="./privacy/">How yAmp uses your data <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
     </div>
     <picture><source media="(max-width: 680px)" srcset="./assets/promo-small.png"><img src="./assets/promo-marquee.png" width="1400" height="560" alt="" loading="lazy"></picture>
+  </section>
+  <section class="share" aria-label="Share yAmp">
+    <a href="https://github.com/RafaelFerreira1980/yamp" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☆</span> Star on GitHub</a>
+    <button type="button" id="copyLink" aria-live="polite" hidden>Copy site link</button>
   </section>
 </main>
 <footer><small>yAmp is an independent project, unaffiliated with YouTube or Google.</small><a href="./privacy/">Privacy policy</a><a href="https://github.com/RafaelFerreira1980/yamp/issues">Support</a></footer>

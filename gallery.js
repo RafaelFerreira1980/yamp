@@ -61,3 +61,36 @@ zoom.onclick = event => {
     area.scrollTo(x * image.width - area.clientWidth / 2, y * image.height - area.clientHeight / 2);
   }
 };
+
+const hamburger=document.querySelector('.hamburger');
+const navigation=document.querySelector('#mainNav');
+const small=matchMedia('(max-width:800px)');
+function setNav(open){
+  hamburger.hidden=!small.matches;
+  hamburger.setAttribute('aria-expanded',String(open));
+  hamburger.setAttribute('aria-label',open?'Close menu':'Open menu');
+}
+setNav(false);
+small.addEventListener('change',()=>setNav(false));
+hamburger.onclick=()=>setNav(hamburger.getAttribute('aria-expanded')!=='true');
+navigation.onclick=()=>setNav(false);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&hamburger.getAttribute('aria-expanded')==='true'){
+    setNav(false);
+    hamburger.focus();
+  }
+});
+for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{
+  if(!navigation.contains(e.target)&&!hamburger.contains(e.target))setNav(false);
+});
+const copyLink=document.querySelector('#copyLink');
+copyLink.hidden=!navigator.clipboard;
+let resetCopy;
+copyLink.onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText('https://rafaelferreira1980.github.io/yamp/');
+    copyLink.textContent='Link copied';
+  }catch{copyLink.textContent='Copy the URL from your address bar'}
+  clearTimeout(resetCopy);
+  resetCopy=setTimeout(()=>{copyLink.textContent='Copy site link'},3000);
+};
