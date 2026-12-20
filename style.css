@@ -106,7 +106,7 @@ footer small{width:100%}article{margin-top:32px}
 
 
 html{scroll-padding-top:92px}
-header{position:sticky;top:0;z-index:5;width:100%;padding-inline:max(4%,(100% - 1152px)/2);background:#080f1ef2;backdrop-filter:blur(14px);box-shadow:0 4px 14px #03091726}
+header{position:sticky;top:0;z-index:5;width:100%;padding-inline:max(4%,(100% - 1152px)/2);background:#09152bee;border-bottom:1px solid #cce6ff38;box-shadow:inset 0 1px #ffffff0d,0 6px 24px #020a1826}
 nav{gap:26px}
 nav .support{border:0;background:none;padding:0;gap:5px;color:#c2d0e5}
 .get,.closing .get{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;border-radius:10px;color:#061628;background:linear-gradient(#95dfff,#5bb4ff);box-shadow:inset 0 1px #d1f1ff,0 3px 13px #008aff26;font-weight:700;line-height:1.4}
@@ -128,3 +128,7 @@ nav .support{border:0;background:none;padding:0;gap:5px;color:#c2d0e5}
 @media(max-width:430px){nav a[href="./privacy/"]{display:none}}
 @media(max-width:360px){.closing .get svg:last-child{display:none}.closing .get{font-size:14px;gap:6px}}
 @media(max-height:420px){header{height:52px}html{scroll-padding-top:60px}}
+
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+  header{background:linear-gradient(115deg,#142b49a6,#07132194);-webkit-backdrop-filter:blur(23px) saturate(155%);backdrop-filter:blur(23px) saturate(155%)}
+}
