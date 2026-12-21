@@ -3,7 +3,7 @@
   const current = document.documentElement.lang;
   const page = document.currentScript.dataset.page;
   const key = 'yamp.language';
-  const supported = ['en','uk','ru'];
+  const supported = ['en','uk','ru','it','es','de','fr','ja','zh'];
   const preferred = () => (navigator.languages || [navigator.language])
     .map(l => l.toLowerCase().split('-')[0]).find(l => supported.includes(l)) || 'en';
   function switchTo(lang, manual) {
@@ -28,3 +28,123 @@
     };
   });
 })();
+
+const siteLabels = {
+  "ru": [
+    "\u042f\u0437\u044b\u043a",
+    "\u0420\u0430\u0437\u0434\u0435\u043b\u044b \u0441\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a\u0430",
+    "\u0421\u0432\u0435\u0440\u043d\u0443\u0442\u044c \u0432\u0441\u0451",
+    "\u0420\u0430\u0441\u043a\u0440\u044b\u0442\u044c \u0432\u0441\u0451",
+    "\u041d\u0430\u0439\u0434\u0435\u043d\u043e",
+    "\u0422\u0435\u043c\u044b \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u044b",
+    "\u0417\u0430\u043a\u0440\u044b\u0442\u044c \u043c\u0435\u043d\u044e",
+    "\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u043c\u0435\u043d\u044e",
+    "\u0421\u0441\u044b\u043b\u043a\u0430 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u0430",
+    "\u0421\u043a\u043e\u043f\u0438\u0440\u0443\u0439 \u0430\u0434\u0440\u0435\u0441 \u0438\u0437 \u0430\u0434\u0440\u0435\u0441\u043d\u043e\u0439 \u0441\u0442\u0440\u043e\u043a\u0438",
+    "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0443"
+  ],
+  "uk": [
+    "\u041c\u043e\u0432\u0430",
+    "\u0420\u043e\u0437\u0434\u0456\u043b\u0438 \u0434\u043e\u0432\u0456\u0434\u043d\u0438\u043a\u0430",
+    "\u0417\u0433\u043e\u0440\u043d\u0443\u0442\u0438 \u0432\u0441\u0435",
+    "\u0420\u043e\u0437\u0433\u043e\u0440\u043d\u0443\u0442\u0438 \u0432\u0441\u0435",
+    "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e",
+    "\u0422\u0435\u043c \u043d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e",
+    "\u0417\u0430\u043a\u0440\u0438\u0442\u0438 \u043c\u0435\u043d\u044e",
+    "\u0412\u0456\u0434\u043a\u0440\u0438\u0442\u0438 \u043c\u0435\u043d\u044e",
+    "\u041f\u043e\u0441\u0438\u043b\u0430\u043d\u043d\u044f \u0441\u043a\u043e\u043f\u0456\u0439\u043e\u0432\u0430\u043d\u043e",
+    "\u0421\u043a\u043e\u043f\u0456\u044e\u0439 \u0430\u0434\u0440\u0435\u0441\u0443 \u0437 \u0430\u0434\u0440\u0435\u0441\u043d\u043e\u0433\u043e \u0440\u044f\u0434\u043a\u0430",
+    "\u041a\u043e\u043f\u0456\u044e\u0432\u0430\u0442\u0438 \u043f\u043e\u0441\u0438\u043b\u0430\u043d\u043d\u044f"
+  ],
+  "en": [
+    "Language",
+    "Guide chapters",
+    "Collapse all",
+    "Expand all",
+    "Found",
+    "No matching topics",
+    "Close menu",
+    "Open menu",
+    "Link copied",
+    "Copy the URL from your address bar",
+    "Copy site link"
+  ],
+  "it": [
+    "Lingua",
+    "I capitoli di orientamento",
+    "Comprimi tutto",
+    "Espandi tutto",
+    "Argomenti",
+    "Nessun argomento trovato.",
+    "Chiudi menu",
+    "Apri menu",
+    "Link copiato",
+    "Copia l\u2019URL dalla barra degli indirizzi",
+    "Copia link al sito"
+  ],
+  "es": [
+    "Idioma",
+    "Cap\u00edtulos de la gu\u00eda",
+    "Contraer todo",
+    "Expandir todo",
+    "Temas",
+    "No se encontraron temas.",
+    "Cerrar men\u00fa",
+    "Abrir men\u00fa",
+    "Enlace copiado",
+    "Copia la URL de la barra de direcciones",
+    "Copiar enlace al sitio"
+  ],
+  "de": [
+    "Sprache",
+    "F\u00fchrungskapitel",
+    "Alle einklappen",
+    "Alle ausklappen",
+    "Themen",
+    "Keine passenden Themen.",
+    "Men\u00fc schlie\u00dfen",
+    "Men\u00fc \u00f6ffnen",
+    "Link kopiert",
+    "URL aus der Adressleiste kopieren",
+    "Website-Link kopieren"
+  ],
+  "fr": [
+    "Langue",
+    "Chapitres guides",
+    "Tout replier",
+    "Tout d\u00e9plier",
+    "Rubriques",
+    "Aucun sujet trouv\u00e9.",
+    "Fermer le menu",
+    "Ouvrir le menu",
+    "Lien copi\u00e9",
+    "Copiez l\u2019URL dans la barre d\u2019adresse",
+    "Copier le lien du site"
+  ],
+  "ja": [
+    "\u8a00\u8a9e",
+    "\u30ac\u30a4\u30c9\u306e\u7ae0",
+    "\u3059\u3079\u3066\u9589\u3058\u308b",
+    "\u3059\u3079\u3066\u958b\u304f",
+    "\u9805\u76ee\u6570",
+    "\u8a72\u5f53\u3059\u308b\u9805\u76ee\u306f\u3042\u308a\u307e\u305b\u3093\u3002",
+    "\u30e1\u30cb\u30e5\u30fc\u3092\u9589\u3058\u308b",
+    "\u30e1\u30cb\u30e5\u30fc\u3092\u958b\u304f",
+    "\u30ea\u30f3\u30af\u3092\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f",
+    "\u30a2\u30c9\u30ec\u30b9\u30d0\u30fc\u304b\u3089 URL \u3092\u30b3\u30d4\u30fc\u3057\u3066\u304f\u3060\u3055\u3044",
+    "\u30b5\u30a4\u30c8\u306e\u30ea\u30f3\u30af\u3092\u30b3\u30d4\u30fc"
+  ],
+  "zh": [
+    "\u8bed\u8a00",
+    "\u6307\u5357\u7ae0\u8282",
+    "\u5168\u90e8\u6536\u8d77",
+    "\u5168\u90e8\u5c55\u5f00",
+    "\u4e3b\u9898\u6570",
+    "\u672a\u627e\u5230\u76f8\u5173\u4e3b\u9898\u3002",
+    "\u5173\u95ed\u83dc\u5355",
+    "\u6253\u5f00\u83dc\u5355",
+    "\u94fe\u63a5\u5df2\u590d\u5236",
+    "\u8bf7\u4ece\u5730\u5740\u680f\u590d\u5236\u7f51\u5740",
+    "\u590d\u5236\u7f51\u7ad9\u94fe\u63a5"
+  ]
+}[document.documentElement.lang];

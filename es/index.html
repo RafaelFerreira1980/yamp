@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>yAmp — Gestor de listas de YouTube</title>
+<meta content="Juega a las listas de reproducción de YouTube, marca escenas y organiza tu propia biblioteca con Google Drive. Explorar marcadores, atajos de teclado y la guía de características yAmp." name="description"/>
+<meta content="#080f1e" name="theme-color"/>
+<meta content="yAmp — Para quienes lo recuerdan." property="og:title"/>
+<meta content="Tus listas de YouTube en un reproductor de escritorio clásico. Busca, añade vídeos a la cola y valóralos sin cambiar de pestaña." property="og:description"/>
+<meta content="https://rafaelferreira1980.github.io/yamp/es/" property="og:url"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://rafaelferreira1980.github.io/yamp/assets/promo-marquee.png?v=3" property="og:image"/>
+<link href="../icon128.png?v=2" rel="icon"/>
+<link href="../style.css?v=7" rel="stylesheet"/>
+<link href="../guide.css" rel="stylesheet"/>
+<script defer="" src="../gallery.js?v=7"></script>
+<script defer="" src="../guide.js?v=7"></script>
+<script data-page="" src="../language.js?v=7"></script></head>
+<body>
+<header>
+<a class="brand" href="./"><img alt="" height="48" src="../icon128.png?v=2" width="48"/>yAmp</a>
+<button aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú" class="hamburger" hidden="" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+<nav aria-label="Main" id="mainNav">
+<a href="#screens">Capturas</a><a href="#features">Guía de funciones</a><a href="./privacy/">Privacidad</a>
+<a class="support" href="https://github.com/RafaelFerreira1980/yamp/issues">Ayuda <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+</nav>
+<label class="locale"><span>ES ▾</span><select aria-label="Idioma" id="language"><option lang="ru" value="ru">Русский</option><option lang="uk" value="uk">Українська</option><option lang="en" value="en">English</option><option lang="it" value="it">Italiano</option><option lang="es" selected="" value="es">Español</option><option lang="de" value="de">Deutsch</option><option lang="fr" value="fr">Français</option><option lang="ja" value="ja">日本語</option><option lang="zh" value="zh">简体中文</option></select></label><a class="get" href="#install"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 8h9M3.5 7l5.1 7M15.5 14l-4 8"></path></svg>Obtener yAmp</a>
+</header>
+<main>
+<section class="hero">
+<div class="wave"><svg aria-hidden="true" viewbox="0 0 256 180"><path d="M4 67v46"></path><path d="M12 47v86"></path><path d="M20 31v118"></path><path d="M28 63.5v53"></path><path d="M36 74.5v31"></path><path d="M44 58.5v63"></path><path d="M52 44v92"></path><path d="M60 16.5v147"></path><path d="M68 35v110"></path><path d="M76 56v68"></path><path d="M84 68v44"></path><path d="M92 78.5v23"></path><path d="M100 67.5v45"></path><path d="M108 55.5v69"></path><path d="M116 44.5v91"></path><path d="M124 63.5v53"></path><path d="M132 77v26"></path><path d="M140 71v38"></path><path d="M148 59.5v61"></path><path d="M156 32v116"></path><path d="M164 1.5v177"></path><path d="M172 24v132"></path><path d="M180 51.5v77"></path><path d="M188 73.5v33"></path><path d="M196 81v18"></path><path d="M204 74.5v31"></path><path d="M212 62v56"></path><path d="M220 53.5v73"></path><path d="M228 70v40"></path><path d="M236 75.5v29"></path><path d="M244 82v16"></path><path d="M252 85v10"></path></svg><svg aria-hidden="true" viewbox="0 0 256 180"><path d="M4 67v46"></path><path d="M12 47v86"></path><path d="M20 31v118"></path><path d="M28 63.5v53"></path><path d="M36 74.5v31"></path><path d="M44 58.5v63"></path><path d="M52 44v92"></path><path d="M60 16.5v147"></path><path d="M68 35v110"></path><path d="M76 56v68"></path><path d="M84 68v44"></path><path d="M92 78.5v23"></path><path d="M100 67.5v45"></path><path d="M108 55.5v69"></path><path d="M116 44.5v91"></path><path d="M124 63.5v53"></path><path d="M132 77v26"></path><path d="M140 71v38"></path><path d="M148 59.5v61"></path><path d="M156 32v116"></path><path d="M164 1.5v177"></path><path d="M172 24v132"></path><path d="M180 51.5v77"></path><path d="M188 73.5v33"></path><path d="M196 81v18"></path><path d="M204 74.5v31"></path><path d="M212 62v56"></path><path d="M220 53.5v73"></path><path d="M228 70v40"></path><path d="M236 75.5v29"></path><path d="M244 82v16"></path><path d="M252 85v10"></path></svg></div>
+<p class="release"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 8h9M3.5 7l5.1 7M15.5 14l-4 8"></path></svg> Extensión gratuita para Chrome <span>Próximamente</span></p>
+<h1><span><img alt="" height="112" src="../assets/mark.png" width="112"/>yAmp</span> <em>Para quienes lo recuerdan.</em></h1>
+<p class="lead">Tus listas de YouTube en un reproductor de escritorio clásico.<br/> Busca, añade vídeos a la cola y valóralos sin cambiar de pestaña.</p>
+<a class="tour" href="#features">Explorar el reproductor <span aria-hidden="true">↓</span></a>
+</section>
+<section aria-label="yAmp screenshots" id="screens">
+<div aria-label="Elija una captura de pantalla" class="switch" role="group">
+<button aria-pressed="true" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M3 9h18M9 9v11"></path></svg>Biblioteca</button>
+<button aria-pressed="false" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 7h17l-4-4m4 4-4 4M21 17H4l4-4m-4 4 4 4"></path></svg>Organizar</button>
+<button aria-pressed="false" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6M10 14l1-4 8-8 3 3-8 8z"></path></svg>Notas</button>
+</div>
+<div class="display">
+<a aria-label="Ampliar imagen de la biblioteca" href="../assets/en-library.png"><img alt="Demoteca con listas de reproducción buscables, visualización de progreso y calificaciones personales" fetchpriority="high" height="900" src="../assets/en-library.png" width="1440"/></a>
+<a aria-label="Ampliar Organizar captura de pantalla" hidden="" href="../assets/en-organize.png"><img alt="Copiar tres videos seleccionados de la Biblioteca de Cine a Cine Clásico" height="900" src="../assets/en-organize.png" width="1440"/></a>
+<a aria-label="Ampliar Notas pantalla" hidden="" href="../assets/en-notes.png"><img alt="Edición de la descripción, género y año de Midnight Signal" height="900" src="../assets/en-notes.png" width="1440"/></a>
+</div>
+<button class="enlarge" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"></path></svg> Ampliar</button>
+</section>
+<section aria-labelledby="guide-title" id="features">
+<p class="eyebrow">GUÍA DEL REPRODUCTOR / 0.11.73</p>
+<h2 id="guide-title">Personaliza <span>yAmp</span>.</h2>
+<p class="intro">Reproduce tus listas de YouTube o cópialas en Google Drive para organizarlas a tu gusto. Las originales se conservan en YouTube.</p>
+<div class="scene" hidden="">
+<div><p class="eyebrow">PRUEBA UN MARCADOR</p><h3>Guarda tu escena favorita.</h3>
+<p>Arrastra el marcador dorado. El indicador blanco no se mueve. En yAmp, mantén pulsada la tecla <kbd>Shift</kbd> antes de arrastrar para ajustar de segundo en segundo.</p></div>
+<div class="sample">
+<div class="sample-title"><span>Créditos iniciales</span><output for="marker">02:15</output></div>
+<div class="rail-demo"><input aria-label="Posición de marcadores de muestra en segundos" id="marker" max="600" min="0" type="range" value="135"/></div>
+<div class="demo-ends"><span>00:00</span><button type="button">Reiniciar demo</button><span>10:00</span></div>
+</div>
+</div>
+<div class="finder" hidden="">
+<label><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg><input aria-label="Buscar en la guía" autocomplete="off" placeholder="Buscar funciones y atajos…" type="search"/></label>
+<button aria-expanded="false" type="button">Expandir todo</button>
+</div>
+<p class="matches" role="status"></p>
+<div class="manual">
+<aside aria-label="Capítulos de la guía"><a href="#start"><b>01</b>Empieza con una lista</a>
+<a href="#library"><b>02</b>Buscar una película</a>
+<a href="#playback"><b>03</b>Reproducción y navegación</a>
+<a href="#bookmarks"><b>04</b>Guardar una escena</a>
+<a href="#personal"><b>05</b>Personalizar el reproductor</a>
+<a href="#playlists"><b>06</b>Organizar listas de Drive</a>
+<a href="#trash"><b>07</b>Restaurar desde la papelera</a>
+<a href="#sync"><b>08</b>Sincronizar dispositivos</a></aside>
+<div class="chapters"><section id="start"><h3><small>01</small>Empieza con una lista</h3>
+<details><summary>Conecta tu biblioteca</summary><p>Abrir yAmp en el perfil Chrome que utiliza para YouTube. Compruebe el avatar y la cuenta antes de conectar. yAmp pide acceso sólo lectura a YouTube. Google Drive es opcional y tiene su propio paso de consentimiento.</p><p>Elige Sync YouTube junto al encabezado de YouTube. Ampliar una lista de reproducción y hacer doble clic en un vídeo. Si su cuenta de Google no tiene ningún canal de YouTube o no hay listas accesibles, todavía puede utilizar la cola y conectar Drive.</p></details>
+<details><summary>Elige dónde organizar</summary><p>YouTube muestra las listas de reproducción disponibles para su cuenta. Reproduce vídeos, búsqueda, inspeccionar detalles y copiar selecciones. Para editar la lista original, ábrela en YouTube.</p><p>Google Drive tiene sus propias listas de reproducción de yAmp editables. Abra el menú de sección para crear una lista, o importar varias listas de reproducción de YouTube a la vez. Cada importación mantiene el orden original, salta duplicados y se convierte en una copia independiente. Las listas contienen referencias de vídeo, por lo que la reproducción todavía necesita YouTube.</p></details>
+<details><summary>Encontrar los controles</summary><p>Colapso cualquiera sección haciendo clic en su encabezado. Arrastre el separador de barra lateral para redimensionarlo, o haga doble clic en el separador para restablecerlo. La cola y Papelera se sientan debajo de sus listas de reproducción.</p><p>Abra el menú de cuenta para el lenguaje, densidad de lista, versión y configuración de sincronización. El panel de información explica el almacenamiento y la privacidad. Pausa sobre un control durante unos dos segundos para una pista. El corazón en el encabezado abre el panel de retroalimentación con un enlace a GitHub.</p></details></section>
+<section id="library"><h3><small>02</small>Buscar una película</h3>
+<details><summary>Navega sin duplicados</summary><p>Todos los vídeos combinan la biblioteca disponible y cola por video ID. Una película que aparece en tres listas consigue una fila aquí. Abrir esta vista utiliza datos ya en el dispositivo.</p><p>Haga clic derecho en un vídeo para añadirlo a Favoritos. Open Unrated para películas que aún necesitan una puntuación. Ver historia muestra lo que jugaste en yAmp. Seguir viendo recoge películas sin terminar. El botón de juego junto a la Biblioteca vuelve a ser el más reciente disponible.</p></details>
+<details><summary>Buscar como usted escribe</summary><p>La búsqueda izquierda estrecha los nombres de lista de reproducción. Por encima de la tabla, escriba palabras en cualquier orden para que coincida con el título, su propio título, canal, género, año o notas. Prueba un año y una frase que recuerdas de una escena. También puede buscar una duración, fecha de publicación o cuenta de vista.</p><p>Filtrar sin vigilancia, en progreso o acabado. Los filtros de disponibilidad separan los vídeos perdidos, restringidos y no comprobados. El pie de página muestra cuántos resultados quedan y su tiempo de funcionamiento combinado. Utilice el botón de reinicio para limpiar filtros y clasificar.</p></details>
+<details><summary>Leer y organizar la mesa</summary><p>Haga clic en un encabezado para ordenar ascender, de nuevo para descender y una tercera vez para volver a la orden de lista de reproducción. Arrastre un borde de columna para redimensionarlo. Las columnas de título y canal más anchos pueden desplazarse horizontalmente. Haga clic derecho en un encabezado para ocultar o restaurar columnas opcionales. Arrastre esos rumbos para reordenarlos.</p><p>Mostrar género, año, canal, duración, ver progreso, fecha de publicación, vistas, gustos y su propia calificación. La columna de estado muestra disponibilidad. Los nombres largos mantienen su comienzo y terminan en una línea. Pasar un título por dos segundos para una miniatura de YouTube cuando esté disponible.</p><p>Elija filas espaciosas, compactas o extra pequeñas en el menú de la cuenta. La interfaz comienza en un lenguaje de navegador compatible y se vuelve al inglés.</p></details></section>
+<section id="playback"><h3><small>03</small>Reproducción y navegación</h3>
+<details><summary>Seleccionar, jugar y reanudar</summary><p>Un clic selecciona una fila. Haga doble clic para jugar. Las barras animadas marcan la película de juego. Seleccionando otra fila mientras se detuvo deja la reproducción adjunta a la película pausada. Pulse Play para reanudarlo, o haga doble clic en la nueva fila para cambiar.</p><p>Deja de cerrar la vista previa. La última lista de reproducción y selección se recuerdan entre las sesiones. Reabrir yAmp deja la reproducción parada hasta que elijas jugar.</p></details>
+<details><summary>Interruptor de vistas y orden de reproducción</summary><p>Utilice el botón de pantalla en la extrema derecha para cambiar entre un jugador grande y una vista previa debajo de las listas de reproducción. Haga doble clic en el vídeo para entrar o dejar la pantalla completa. Utilice el equipo de YouTube para elegir opciones de calidad disponibles o subtítulos. En YouTube pausa yAmp y abre el vídeo en otra pestaña en su posición actual.</p><p>El botón de orden de reproducción debajo de la tabla ofrece cuatro opciones. Pare después de este vídeo, juegue la lista una vez, repita un vídeo o regule toda la lista. Anterior y Siguiente paso a través de la secuencia de reproducción.</p></details>
+<details><summary>Busca sin interrumpir la película</summary><p>Pasar el tiempo para previsualizar un tiempo. Arrastre el pulgar para previsualizar otra posición y liberación para buscar. El temporizador principal sigue mostrando la posición actual durante el arrastre.</p><p>Usa ← / → para saltar 5 segundos, Ctrl + ← / → para 10 y Mayús + ← / → para 30. Mantén pulsada la tecla para recorrer el vídeo. yAmp aplica el salto unos dos segundos después de soltarla. Pulsa Esc para cancelarlo. También funciona en el reproductor integrado.</p></details>
+<details><summary>Atajos de teclado para la lista</summary><p>Presione / para enfocar la búsqueda de vídeo y Esc para limpiar el filtro. Pase por las filas disponibles con ↑ y ↓. Pulse Intro de búsqueda para reproducir la selección. Fuera de los campos de texto y otros controles interactivos, pausas espaciales o retoma la reproducción.</p><p>Utilice Ctrl + A para seleccionar las filas disponibles. Paste links con Ctrl + V. Pulse Esc en el jugador grande para volver a la biblioteca.</p></details>
+<details><summary>Ajuste de tiempo, velocidad y volumen</summary><p>Haga clic en el tiempo transcurrido para cambiar al tiempo restante. Haga clic de nuevo para cambiar de nuevo. Sobre la duración total para un tiempo de acabado estimado a la velocidad actual.</p><p>Utilice los botones de velocidad o desplazarse sobre el control de velocidad en los pasos trimestrales de 0.25× a 2× donde se admite. Haga doble clic en el valor de velocidad para volver a 1×. Haga clic en el altavoz para murmurar. Desplazar sobre el volumen para cinco puntos porcentuales por paso.</p></details></section>
+<section id="bookmarks"><h3><small>04</small>Guardar una escena</h3>
+<details><summary>Añadir un marcador llamado</summary><p>Haga clic en marcadores debajo del reproductor para capturar el segundo actual. Dale un nombre a la escena y pulsa el botón de más. La lista muestra nombres guardados y tiempos para este vídeo.</p><p>Para marcar un momento diferente sin interrumpir la reproducción, haga clic con el botón derecho en la línea de tiempo en ese punto y seleccione Añadir marcadores. El tiempo capturado permanece fijo mientras escribes.</p></details>
+<details><summary>Saltar, renombrar o eliminar</summary><p>Los marcadores de oro aparecen a lo largo del cronograma. Hover para un nombre y un temporizador. Haga clic en un marcador o su entrada en Bookmarks para saltar allí. Haga clic derecho en un marcador para renombrarlo o eliminarlo. También puede eliminarlo de la lista.</p><p>Un marcador pertenece al video, por lo que abrir la misma película de otra lista de reproducción trae de nuevo las mismas marcas. Con Drive Sync habilitado, sus nombres y tiempos viajan contigo.</p></details>
+<details><summary>Corregir el tiempo</summary><p>Arrastre un marcador y observe su timetamp. Lanzamiento para guardar la nueva posición mientras la reproducción continúa. Para la precisión, mantenga el Shift antes de empezar a arrastrar. Cada cinco píxeles mueven el marcador por un segundo.</p><p>Si otro marcador ya ocupa el segundo destino, ambos marcadores mantienen sus posiciones originales.</p></details></section>
+<section id="personal"><h3><small>05</small>Personalizar el reproductor</h3>
+<details><summary>Tasa en medio corazón</summary><p>Cinco corazones te dan diez pasos anotados. Haga clic en la parte izquierda o derecha de un corazón para elegir la puntuación. Haga clic en su puntaje actual de nuevo o simplemente a la izquierda del primer corazón para aclararlo. Con los corazones enfocados, utilice las teclas de flecha para ajustarse por un punto, Finalizar para diez y Inicio o Eliminar para aclarar. Puedes votar desde la mesa o el jugador.</p><p>Tu puntuación se mantiene separada de YouTube likes. Un favorito es una opción separada también, por lo que puede guardar una película para más tarde sin puntuarla.</p></details>
+<details><summary>Dar un video tu propio título</summary><p>Abrir Propiedades e introducir un título personal. El lápiz identifica un título manual. Sigue el mismo vídeo en las listas y la cola, y un refresco de YouTube lo deja intacto. Despejar el campo para mostrar el título de YouTube de nuevo.</p><p>Escribe una descripción personal, busca la lista de géneros por cualquier parte de una palabra y escribe un año de cuatro dígitos de 1800 a 2500. Los géneros incorporados siguen el lenguaje de la interfaz. Sus notas permanecen como usted las escribió.</p></details>
+<details><summary>Construir una cola</summary><p>Use el plus o menos al final de una fila para añadir o quitar un vídeo de la cola. Eliminarlo aquí deja la lista de reproducción de fuentes solo. El orden de búsqueda sobrevive un reinicio y sincroniza a través de dispositivos cuando Drive está habilitado.</p><p>En una página de vídeo de YouTube, haga clic en el icono de extensión para introducir el enlace en yAmp. También puede pegar varios enlaces de YouTube junto con Ctrl + V y elegir un destino.</p></details></section>
+<section id="playlists"><h3><small>06</small>Organizar listas de Drive</h3>
+<details><summary>Seleccione y mueva los lotes</summary><p>Haga clic en una fila, luego utilice Ctrl + haga clic para adiciones individuales o Shift + haga clic en un rango. Ctrl + A selecciona filas disponibles en la vista actual. Haga clic con el botón derecho en la selección de las acciones apoyadas por su fuente.</p><p>Arrastre dentro de una lista de reproducción de Drive para reordenar, o utilice los botones de arriba y abajo. Limpiar la clasificación y los filtros primero para ver el pedido real. Arrastre a otra lista de Drive para moverse. Elija Copia del menú para guardar los originales. Busque en el buscador de destino escribiendo parte de un nombre.</p></details>
+<details><summary>Evitar entradas duplicadas</summary><p>Agregar un vídeo ya en una lista salta la copia extra. Cuando se mueve entre las listas de Drive, una entrada de destino existente cuenta como presente y la entrada seleccionada deja la fuente. Al importar listas de reproducción, yAmp mantiene la primera ocurrencia de cada vídeo.</p><p>Durante una operación de fondo, las filas afectadas están cerradas. Puede seleccionar filas gratuitas y colar otra operación. El encabezado muestra trabajo pendiente.</p></details>
+<details><summary>Consulta la disponibilidad</summary><p>Use Check en una lista de reproducción de YouTube para inspeccionar esa lista o todas las listas. Puedes dejar de hacer un cheque. Lea los iconos de estado y el resumen debajo de la lista. Un vídeo perdido, un video privado y un video bloqueado de la incrustación son casos diferentes. Pruebe abrir vídeos restringidos en YouTube antes de eliminarlos.</p><p>La disponibilidad refleja el último cheque. Utilice la actualización de estadísticas para solicitar detalles actualizados cuando esté disponible. Una restricción puede cambiar más tarde.</p></details></section>
+<section id="trash"><h3><small>07</small>Restaurar desde la papelera</h3>
+<details><summary>Restaurar un vídeo o varios</summary><p>Eliminar un vídeo de una lista de reproducción Drive envía la entrada a Papelera. Vea su ruta original y fecha de eliminación allí. Las eliminaciones recientes aparecen primero. Haga clic en el encabezado de la fecha para cambiar el orden.</p><p>Cuando las listas originales de Drive están disponibles, seleccione una o más filas y use Restore para enviar cada uno de nuevo a su lista original y posición donde sea posible. Restaurar a... te permite elegir una lista de reproducción de Drive para toda la selección. Ambas acciones también están en el menú de clic derecho.</p></details>
+<details><summary>Traiga una lista de reproducción</summary><p>Haga clic con el botón derecho en una lista de reproducción Drive para renombrarla o enviarla a Papelera con su contenido. Restaurar la lista de reproducción trae su contenido de vuelta. Restaurar un vídeo eliminado por separado mientras su lista de reproducción está en Papelera trae la lista y ese vídeo. Otras absorciones anteriores permanecen en Papelera.</p><p>Si eliminas permanentemente la lista de reproducción, los vídeos eliminados por separado permanecen recuperables. Elige otro destino o recrea la vieja lista. yAmp recuerda el reemplazo por ID, incluso después de un renombrado.</p></details>
+<details><summary>Saber lo que se elimina</summary><p>La eliminación permanente afecta a las entradas seleccionadas de Papelera. Para eliminar permanentemente un solo vídeo de la papelera de una lista activa de la unidad, haga clic con el botón derecho. Al borrar permanentemente toda una lista de reproducción, puede elegir si incluir sus vídeos previamente eliminados. Lea la confirmación antes de proceder.</p><p>Para las entradas más antiguas de YouTube Papelera, restaurar una copia a una lista de reproducción de Drive. yAmp oculta la entrada recuperada en su propia papelera y deja intacta la lista de reproducción original de YouTube.</p></details></section>
+<section id="sync"><h3><small>08</small>Sincronizar dispositivos</h3>
+<details><summary>Refresh YouTube deliberadamente</summary><p>Utilice Sync YouTube para refrescar la lista de reproducción y los detalles desaparecidos o de una semana. Refrigerios completos tienen una refrigeración de 15 minutos. Sobre el botón desactivado para ver la espera. El menú adyacente ofrece una actualización de estadísticas separadas para las vistas, gustos y disponibilidad una vez al día.</p><p>Si YouTube alcanza su límite diario, el encabezado muestra el tiempo de reseteo. Las listas de caché siguen siendo útiles mientras esperas. Los títulos anteriores pueden expirar después de 29 días. Un título manual se mantiene disponible independientemente.</p></details>
+<details><summary>Conectar Google Drive</summary><p>Permite sincronizar desde el menú de cuenta en cada dispositivo utilizando la misma cuenta y canal. La carpeta yAmp oculta contiene listas de reproducción de discos, orden de cola, marcadores, progreso, historia, favoritos, puntajes, metadatos personales, detalles de recuperación de papelera y preferencias soportadas.</p><p>Cambios en los lotes de la sincronización de fondo. Elija Sync ahora al cambiar las computadoras. El intercambio de caché por separado comparte la lista de reproducción caché y los detalles de vídeo a través de Drive. Ejecutarlo en el dispositivo fuente y luego en el dispositivo de destino.</p></details>
+<details><summary>Controle sus datos</summary><p>Sin Drive sync, bookmarks and history stay on the device. Las puntuaciones también pueden sincronizar a través de Chrome cuando la sincronización de la extensión está habilitada. La visibilidad de la columna y el orden son locales para el navegador.</p><p>Apagando la sincronización Drive deja su copia existente en Drive. Sync no descarga películas ni reemplaza una copia de seguridad. Vea la política de privacidad para los controles de almacenamiento, eliminación y acceso.</p></details></section></div></div>
+<a class="back" href="#features">↑ Volver al guía</a></section>
+<section class="closing" id="install">
+<div>
+<h2>Obtén yAmp para Chrome</h2>
+<p>Gratis para Chrome de escritorio en nueve idiomas.</p>
+<p class="availability"><strong>Próximamente</strong> El listado de la tienda puede estar disponible hasta el lanzamiento. Una vez que está en vivo, seleccione <b>Añadir a Chrome</b> y confirmar con <b>Agregar la extensión</b>.</p>
+<a class="get" href="https://chromewebstore.google.com/detail/efnlkipkkflelccfmfpdpcjdohfcieik" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 8h9M3.5 7l5.1 7M15.5 14l-4 8"></path></svg>Comprar Chrome Web Store <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+<a href="./privacy/">Cómo yAmp usa tus datos <svg aria-hidden="true" viewbox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a>
+</div>
+<picture><img alt="" height="560" loading="lazy" src="../assets/promo-marquee.png?v=3" width="1400"/></picture>
+</section>
+<section aria-label="Compartir yAmp" class="share">
+<a href="https://github.com/RafaelFerreira1980/yamp" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">☆</span> Estrella en GitHub</a>
+<button aria-live="polite" hidden="" id="copyLink" type="button">Copiar enlace al sitio</button>
+</section>
+</main>
+<footer><small>yAmp es un proyecto independiente, no afiliado con YouTube o Google.</small><a href="./privacy/">Política de privacidad</a><a href="./terms/">Términos del servicio</a><a href="https://github.com/RafaelFerreira1980/yamp/issues">Ayuda</a></footer>
+<dialog aria-label="Captura de pantalla completa">
+<div class="tools">
+<button aria-label="Imagen anterior"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m15 5-7 7 7 7"></path></svg></button>
+<strong aria-live="polite"></strong>
+<button aria-label="Siguiente captura de pantalla"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></button>
+<button aria-label="Cerrar" autofocus=""><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+</div>
+<div class="scroll"><button aria-label="Captura de pantalla de zoom" aria-pressed="false" type="button"><img alt="" height="900" width="1440"/></button></div>
+</dialog>
+</body>
+</html>

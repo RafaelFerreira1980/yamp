@@ -211,3 +211,5 @@ header:has(.locale){gap:16px}
  .hamburger{width:38px;height:40px}
  body{overflow-wrap:anywhere}
 }
+html:not(:lang(en)) :is(h1,h2,h3,summary,button,footer,article){overflow-wrap:anywhere}
+html:not(:lang(en)) footer{flex-wrap:wrap}
