@@ -13,11 +13,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://rafaelferreira1980.github.io/yamp/assets/promo-marquee.png?v=3">
   <link rel="icon" href="./icon128.png?v=2">
-  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./style.css?v=6">
   <link rel="stylesheet" href="./guide.css">
-  <script defer src="./gallery.js"></script>
-  <script defer src="./guide.js"></script>
-</head>
+  <script defer src="./gallery.js?v=6"></script>
+  <script defer src="./guide.js?v=6"></script>
+<script src="./language.js" data-page=""></script></head>
 <body>
 <header>
   <a class="brand" href="./"><img src="./icon128.png?v=2" width="48" height="48" alt="">yAmp</a>
@@ -26,7 +26,7 @@
     <a href="#screens">Screenshots</a><a href="#features">Feature guide</a><a href="./privacy/">Privacy</a>
     <a class="support" href="https://github.com/RafaelFerreira1980/yamp/issues">Support <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </nav>
-    <a class="get" href="#install"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9M3.5 7l5.1 7M15.5 14l-4 8"/></svg>Get yAmp</a>
+    <label class="locale"><span>EN &#9662;</span><select id="language" aria-label="Language"><option lang="ru" value="ru">Русский</option><option lang="uk" value="uk">Українська</option><option lang="en" value="en" selected>English</option></select></label><a class="get" href="#install"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9M3.5 7l5.1 7M15.5 14l-4 8"/></svg>Get yAmp</a>
 </header>
 <main>
   <section class="hero">
@@ -43,9 +43,9 @@
       <button type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6M10 14l1-4 8-8 3 3-8 8z"/></svg>Notes</button>
     </div>
     <div class="display">
-      <a href="./assets/01-library.png" aria-label="Enlarge Library screenshot"><img width="1280" height="800" src="./assets/01-library.png" alt="Demo library with searchable playlists, viewing progress and personal ratings" fetchpriority="high"></a>
-      <a href="./assets/02-organize.png" aria-label="Enlarge Organize screenshot" hidden><img width="1280" height="800" src="./assets/02-organize.png" alt="Copying three selected videos from Movie Library to Classic Cinema"></a>
-      <a href="./assets/03-notes.png" aria-label="Enlarge Notes screenshot" hidden><img width="1280" height="800" src="./assets/03-notes.png" alt="Editing the description, genre and year of Midnight Signal"></a>
+      <a href="./assets/en-library.png" aria-label="Enlarge Library screenshot"><img width="1440" height="900" src="./assets/en-library.png" alt="Demo library with searchable playlists, viewing progress and personal ratings" fetchpriority="high"></a>
+      <a href="./assets/en-organize.png" aria-label="Enlarge Organize screenshot" hidden><img width="1440" height="900" src="./assets/en-organize.png" alt="Copying three selected videos from Movie Library to Classic Cinema"></a>
+      <a href="./assets/en-notes.png" aria-label="Enlarge Notes screenshot" hidden><img width="1440" height="900" src="./assets/en-notes.png" alt="Editing the description, genre and year of Midnight Signal"></a>
     </div>
     <button class="enlarge" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg> Enlarge</button>
   </section>
@@ -134,7 +134,7 @@
     <button aria-label="Next screenshot"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
     <button aria-label="Close" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
-  <div class="scroll"><button type="button" aria-label="Zoom screenshot" aria-pressed="false"><img alt="" width="1280" height="800"></button></div>
+  <div class="scroll"><button type="button" aria-label="Zoom screenshot" aria-pressed="false"><img alt="" width="1440" height="900"></button></div>
 </dialog>
 </body>
 </html>

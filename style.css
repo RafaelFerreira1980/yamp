@@ -147,7 +147,7 @@ nav .support{border:0;background:none;padding:0;gap:5px;color:#c2d0e5}
 .share a,.share button{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;font-size:15px;font-weight:600}
 .share span{color:#ffcf7d;font-size:22px;line-height:1}
 .share a:hover,.share button:hover{background:#244a79}
-@media(max-width:800px){
+@media(max-width:1120px){
   .hamburger{order:1;flex:none}
   header > .get{white-space:nowrap}
   header:has(.hamburger[hidden]){flex-wrap:wrap;height:auto;padding-block:10px}
@@ -193,4 +193,21 @@ body:has(.hero){
 @media(max-width:480px){
   .lead{font-size:16px;text-wrap:balance}
   .release{font-size:12px;gap:5px}
+}
+.locale{position:relative;flex:none;display:grid;place-items:center;border:1px solid #bbdcff42;background:#ceeaff10;border-radius:12px;color:#e0f2ff;font-size:14px;min-width:56px;height:40px}
+.locale select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.locale:hover,.locale:focus-within{background:#addbff29;border-color:#76caff}
+header:has(.locale){gap:16px}
+@media(max-width:650px){
+ header:has(.locale){gap:6px;padding-inline:2%}
+ header:not(:has(nav)){flex-wrap:wrap;height:auto;padding-block:8px;justify-content:space-between}
+ header:not(:has(nav)) .brand{margin-right:0}
+ .switch svg,header .get svg{display:none}
+ .switch button{font-size:12px;padding:8px 5px}
+ header .get{font-size:12px;padding:9px}
+ .locale{min-width:45px;font-size:12px}
+ header .brand{font-size:18px;gap:3px}
+ header .brand img{width:30px;height:30px}
+ .hamburger{width:38px;height:40px}
+ body{overflow-wrap:anywhere}
 }
