@@ -1,5 +1,5 @@
-(() => {
-const labels = siteLabels;
+function initGuide() {
+const labels = siteLabels[document.documentElement.lang];
 (() => {
   const root = document.querySelector('#features');
   const marker = root.querySelector('#marker');
@@ -52,4 +52,4 @@ const labels = siteLabels;
   find();
 })();
 
-})();
+}

@@ -19,6 +19,7 @@
     const line = readingLine();
     let distance = Infinity;
     const state = new URLSearchParams();
+    state.set('ratio', scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
     state.set('open', topics().map(topic => topic.open ? '1' : '0').join(''));
     state.set('slide', [...document.querySelectorAll('.switch button')].findIndex(b => b.ariaPressed === 'true'));
     if (scrollY <= 1) state.set('edge', 'top');
@@ -48,7 +49,10 @@
       return;
     }
     const block = blocks()[Number(state.get('block'))];
-    if (!block || !state.has('block')) return;
+    if (!state.has('block') || !block?.getClientRects().length) {
+      window.scrollTo(0, (Number(state.get('ratio')) || 0) * (document.documentElement.scrollHeight - innerHeight));
+      return;
+    }
     const {top, height} = block.getBoundingClientRect();
     const progress = Math.min(1, Math.max(0, Number(state.get('progress')) || 0));
     const gap = Math.min(innerHeight, Math.max(0, Number(state.get('gap')) || 0));
@@ -61,26 +65,77 @@
   const position = returning ? new URLSearchParams(location.hash.slice(9)) : null;
   if (returning) history.replaceState(history.state, '', location.href.split('#')[0]);
 
-  function switchTo(lang, manual) {
-    if (lang === current) return;
+  function destination(lang) {
     const file = location.protocol === 'file:' ? 'index.html' : '';
-    const url = new URL((lang === 'en' ? '' : lang + '/') + page + file, root);
-    if (manual && lang === 'en') url.search = '?lang=en';
-    if (manual) {
-      const state = capturePosition();
+    return new URL((lang === 'en' ? '' : lang + '/') + page + file, root);
+  }
+
+  let listeners;
+  function bindPage() {
+    listeners?.abort();
+    listeners = new AbortController();
+    if (!page) {
+      initGallery(listeners.signal);
+      initGuide();
+    }
+    const select = document.querySelector('#language');
+    select.value = document.documentElement.lang;
+    select.onchange = () => changeLanguage(select);
+  }
+
+  async function changeLanguage(select) {
+    const lang = select.value;
+    if (lang === document.documentElement.lang || !supported.includes(lang)) return;
+    const url = destination(lang);
+    if (lang === 'en') url.search = '?lang=en';
+    select.disabled = true;
+    try { localStorage.setItem(key, lang); } catch {}
+    // Keep the current document and scroll container alive while loading.
+    // Only accept the matching static page from this site.
+    let next;
+    if (location.protocol !== 'file:') {
+      try {
+        const response = await fetch(url, {cache:'no-cache', redirect:'error', signal:AbortSignal.timeout(10000)});
+        if (response.ok) {
+          const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+          if (doc.documentElement.lang === lang && doc.querySelector('script[data-page]')?.dataset.page === page &&
+              doc.querySelector('#language') && doc.querySelector(page ? 'article' : '#features')) next = doc;
+        }
+      } catch { /* Fall back to normal navigation below. */ }
+    }
+    const state = capturePosition();
+    if (!next) {
       if (location.hash) state.set('link', location.hash);
       url.hash = 'reading=' + state;
-    } else url.hash = location.hash;
-    location.replace(url);
+      location.replace(url);
+      return;
+    }
+    url.hash = location.hash;
+    history.replaceState(history.state, '', url);
+    document.documentElement.lang = lang;
+    document.title = next.title;
+    for (const selector of ['meta[name="description"]','meta[property="og:title"]','meta[property="og:description"]','meta[property="og:url"]']) {
+      const meta = next.querySelector(selector);
+      if (meta) document.querySelector(selector)?.replaceWith(meta);
+    }
+    document.body.replaceWith(next.body);
+    bindPage();
+    restorePosition(state);
+    document.querySelector('#language').focus({preventScroll:true});
   }
+
   if (!returning && current === 'en' && new URLSearchParams(location.search).get('lang') !== 'en') {
     let saved;
     try { saved = localStorage.getItem(key); } catch {}
-    switchTo(supported.includes(saved) ? saved : preferred(), false);
+    const lang = supported.includes(saved) ? saved : preferred();
+    if (lang !== current) {
+      const url = destination(lang);
+      url.hash = location.hash;
+      location.replace(url);
+    }
   }
   document.addEventListener('DOMContentLoaded', () => {
-    const select = document.querySelector('#language');
-    select.value = current;
+    bindPage();
     if (position) {
       restorePosition(position);
       const link = position.get('link');
@@ -88,10 +143,6 @@
         history.replaceState(history.state, '', link);
       }, {once: true});
     }
-    select.onchange = () => {
-      try { localStorage.setItem(key, select.value); } catch {}
-      switchTo(select.value, true);
-    };
   });
 })();
 
@@ -213,4 +264,4 @@ const siteLabels = {
     "\u8bf7\u4ece\u5730\u5740\u680f\u590d\u5236\u7f51\u5740",
     "\u590d\u5236\u7f51\u7ad9\u94fe\u63a5"
   ]
-}[document.documentElement.lang];
+};

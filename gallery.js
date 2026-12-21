@@ -1,5 +1,5 @@
-(() => {
-const labels = siteLabels;
+function initGallery(signal) {
+const labels = siteLabels[document.documentElement.lang];
 const choices = [...document.querySelectorAll('.switch button')];
 const panels = [...document.querySelectorAll('.display a')];
 const viewer = document.querySelector('dialog');
@@ -73,7 +73,7 @@ function setNav(open){
   hamburger.setAttribute('aria-label',open?labels[6]:labels[7]);
 }
 setNav(false);
-small.addEventListener('change',()=>setNav(false));
+small.addEventListener('change',()=>setNav(false),{signal});
 hamburger.onclick=()=>setNav(hamburger.getAttribute('aria-expanded')!=='true');
 navigation.onclick=()=>setNav(false);
 document.addEventListener('keydown',e=>{
@@ -81,10 +81,10 @@ document.addEventListener('keydown',e=>{
     setNav(false);
     hamburger.focus();
   }
-});
+},{signal});
 for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{
   if(!navigation.contains(e.target)&&!hamburger.contains(e.target))setNav(false);
-});
+},{signal});
 const copyLink=document.querySelector('#copyLink');
 copyLink.hidden=!navigator.clipboard;
 let resetCopy;
@@ -97,4 +97,4 @@ copyLink.onclick=async()=>{
   resetCopy=setTimeout(()=>{copyLink.textContent=labels[10]},3000);
 };
 
-})();
+}
