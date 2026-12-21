@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>yAmp — Playlist manager for YouTube</title>
-  <meta name="description" content="Browse, organize and play your YouTube playlists in a classic desktop player for Chrome. Add personal notes, half-heart ratings and a queue.">
+  <meta name="description" content="Play YouTube playlists, mark scenes, and organize your own library with Google Drive. Explore bookmarks, keyboard shortcuts and the yAmp feature guide.">
   <meta name="theme-color" content="#080f1e">
   <meta property="og:title" content="yAmp — For those who remember.">
   <meta property="og:description" content="A classic desktop player for your YouTube playlists. Browse, organize and watch in one Chrome window.">
@@ -13,15 +13,17 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://rafaelferreira1980.github.io/yamp/assets/promo-marquee.png?v=3">
   <link rel="icon" href="./icon128.png?v=2">
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./guide.css">
   <script defer src="./gallery.js"></script>
+  <script defer src="./guide.js"></script>
 </head>
 <body>
 <header>
   <a class="brand" href="./"><img src="./icon128.png?v=2" width="48" height="48" alt="">yAmp</a>
   <button class="hamburger" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   <nav id="mainNav" aria-label="Main">
-    <a href="#screens">Screenshots</a><a href="#features">Features</a><a href="./privacy/">Privacy</a>
+    <a href="#screens">Screenshots</a><a href="#features">Feature guide</a><a href="./privacy/">Privacy</a>
     <a class="support" href="https://github.com/RafaelFerreira1980/yamp/issues">Support <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </nav>
     <a class="get" href="#install"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9M3.5 7l5.1 7M15.5 14l-4 8"/></svg>Get yAmp</a>
@@ -32,6 +34,7 @@
     <p class="release"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9M3.5 7l5.1 7M15.5 14l-4 8"/></svg> Free Chrome extension <span>Coming soon</span></p>
     <h1><span><img width="112" height="112" src="./assets/mark.png" alt="">yAmp</span> <em>For those who remember.</em></h1>
     <p class="lead">Your YouTube playlists in a classic desktop player.<br> Search, queue and rate videos without switching tabs.</p>
+    <a class="tour" href="#features">Explore the player <span aria-hidden="true">↓</span></a>
   </section>
   <section id="screens" aria-label="yAmp screenshots">
     <div class="switch" role="group" aria-label="Choose a screenshot">
@@ -46,17 +49,68 @@
     </div>
     <button class="enlarge" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></svg> Enlarge</button>
   </section>
-  <section id="features">
-    <h2>Inside <span>yAmp</span></h2>
-    <div class="features">
-      <div><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><h3>Search as you type</h3><p>Find a film by title, channel, year, genre or a phrase from your own notes.</p></div>
-      <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m4 4-4 4M21 17H4l4-4m-4 4 4 4"/></svg><h3>Move videos in batches</h3><p>Select a group with Ctrl or Shift. Copy it to a second playlist or move it in one go.</p></div>
-      <div><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><h3>Pick up where you left off</h3><p>Double-click a video to play it in yAmp when embedding is available. Your queue and position are saved.</p></div>
-      <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 4 13C-2 7 6-1 12 6c6-7 14 1 8 7z"/></svg><h3>Rate in half hearts</h3><p>Give a film a score out of ten and write down why. Your ratings stay separate from YouTube likes.</p></div>
-      <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4zM9 10l2 2 4-5"/></svg><h3>Clean up a playlist</h3><p>Check for unavailable videos and duplicates. Restore videos from Trash if you change your mind.</p></div>
-      <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 0-16-5L3 9m0-6v6h6m-6 4a9 9 0 0 0 16 5l2-3m0 6v-6h-6"/></svg><h3>Sync across devices</h3><p>Connect Google Drive to keep your queue, progress, notes and settings in sync. It’s optional.</p></div>
+  <section id="features" aria-labelledby="guide-title">
+    <p class="eyebrow">PLAYER GUIDE &nbsp; / &nbsp; 0.11.73</p>
+    <h2 id="guide-title">Make <span>yAmp</span> yours.</h2>
+    <p class="intro">Watch your YouTube playlists as they are, or copy them to Google Drive to organize them your way. Your originals stay on YouTube.</p>
+    <div class="scene" hidden>
+      <div><p class="eyebrow">TRY A BOOKMARK</p><h3>Keep the scene you love.</h3>
+      <p>Drag the gold bookmark. The white playhead stays put. In yAmp, hold <kbd>Shift</kbd> before dragging for one-second adjustments.</p></div>
+      <div class="sample">
+        <div class="sample-title"><span>Opening credits</span><output for="marker">02:15</output></div>
+        <div class="rail-demo"><input id="marker" type="range" min="0" max="600" value="135" aria-label="Sample bookmark position in seconds"></div>
+        <div class="demo-ends"><span>00:00</span><button type="button">Reset demo</button><span>10:00</span></div>
+      </div>
     </div>
-  </section>
+    <div class="finder" hidden>
+      <label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search the guide" placeholder="Search features and shortcuts…" autocomplete="off"></label>
+      <button type="button" aria-expanded="false">Expand all</button>
+    </div>
+    <p class="matches" role="status"></p>
+    <div class="manual">
+<aside aria-label="Guide chapters"><a href="#start"><b>01</b>Start with one playlist</a>
+<a href="#library"><b>02</b>Find a film</a>
+<a href="#playback"><b>03</b>Watch and navigate</a>
+<a href="#bookmarks"><b>04</b>Save a scene</a>
+<a href="#personal"><b>05</b>Make it yours</a>
+<a href="#playlists"><b>06</b>Organize Drive playlists</a>
+<a href="#trash"><b>07</b>Recover from Trash</a>
+<a href="#sync"><b>08</b>Keep devices in sync</a></aside>
+<div class="chapters"><section id="start"><h3><small>01</small>Start with one playlist</h3>
+<details><summary>Connect your library</summary><p>Open yAmp in the Chrome profile you use for YouTube. Check the avatar and account before connecting. yAmp asks for read-only access to YouTube. Google Drive is optional and has its own consent step.</p><p>Choose <strong>Sync YouTube</strong> next to the YouTube heading. Expand a playlist and double-click a video. If your Google account has no YouTube channel or no accessible lists, you can still use the queue and connect Drive.</p></details>
+<details><summary>Choose where to organize</summary><p><strong>YouTube</strong> shows the playlists available to your account. Play videos, search, inspect details and copy selections. To edit the original playlist, open it on YouTube.</p><p><strong>Google Drive</strong> holds your own editable yAmp playlists. Open the section menu to create a list, or import several YouTube playlists at once. Each import keeps the original order, skips duplicates and becomes an independent copy. The lists contain video references, so playback still needs YouTube.</p></details>
+<details><summary>Find the controls</summary><p>Collapse either section by clicking its heading. Drag the sidebar divider to resize it, or double-click the divider to reset it. The queue and Trash sit below your playlists.</p><p>Open the account menu for language, list density, version and sync settings. The information panel explains storage and privacy. Pause over a control for about two seconds for a hint. The heart in the header opens the feedback panel with a link to GitHub.</p></details></section>
+<section id="library"><h3><small>02</small>Find a film</h3>
+<details><summary>Browse without duplicates</summary><p><strong>All videos</strong> combines the available library and queue by video ID. A film that appears in three lists gets one row here. Opening this view uses data already on the device.</p><p>Right-click a video to add it to <strong>Favorites</strong>. Open <strong>Unrated</strong> for films that still need a score. <strong>Watch history</strong> shows what you played in yAmp. <strong>Continue watching</strong> collects unfinished films. The play button beside Library resumes the most recent available one.</p></details>
+<details><summary>Search as you type</summary><p>The left search narrows playlist names. Above the table, type words in any order to match the title, your own title, channel, genre, year or notes. Try a year and a phrase you remember from a scene. You can also search a duration, publication date or view count.</p><p>Filter by unwatched, in progress or finished. Availability filters separate missing, restricted and unchecked videos. The footer shows how many results remain and their combined running time. Use the reset button to clear filters and sorting.</p></details>
+<details><summary>Read and arrange the table</summary><p>Click a heading to sort ascending, again for descending and a third time to return to playlist order. Drag a column edge to resize it. Wider title and channel columns can scroll horizontally. Right-click a heading to hide or restore optional columns. Drag those headings to reorder them.</p><p>Show genre, year, channel, duration, watch progress, publication date, views, likes and your own rating. The status column shows availability. Long names keep their beginning and ending on one line. Hover over a title for two seconds for a YouTube thumbnail when available.</p><p>Choose spacious, compact or extra-small rows in the account menu. The interface starts in a supported browser language and falls back to English.</p></details></section>
+<section id="playback"><h3><small>03</small>Watch and navigate</h3>
+<details><summary>Select, play and resume</summary><p>One click selects a row. Double-click to play it. The animated bars mark the playing film. Selecting another row while paused leaves playback attached to the paused film. Press <strong>Play</strong> to resume it, or double-click the new row to switch.</p><p><strong>Stop</strong> closes the preview. The last playlist and selection are remembered between sessions. Reopening yAmp leaves playback stopped until you choose to play.</p></details>
+<details><summary>Switch views and playback order</summary><p>Use the screen button at the far right to switch between a large player and a preview beneath the playlists. Double-click the video to enter or leave full screen. Use the YouTube gear to choose available quality options or captions. <strong>On YouTube</strong> pauses yAmp and opens the video in another tab at your current position.</p><p>The playback-order button below the table offers four choices. Stop after this video, play the list once, repeat one video or loop the whole list. Previous and Next step through the playback sequence.</p></details>
+<details><summary>Seek without interrupting the film</summary><p>Hover over the timeline to preview a time. Drag the thumb to preview another position and release to seek. The main timer keeps showing the current position during the drag.</p><p>Use <strong>← / →</strong> for 5 seconds, <strong>Ctrl + ← / →</strong> for 10 seconds and <strong>Shift + ← / →</strong> for 30 seconds. Hold a key to scan. yAmp waits about two seconds after release before applying the seek. Press <strong>Esc</strong> to cancel a pending keyboard seek. The same shortcuts work inside the embedded player.</p></details>
+<details><summary>Keyboard shortcuts for the list</summary><p>Press <strong>/</strong> to focus video search and <strong>Esc</strong> to clear the filter. Move through available rows with <strong>↑</strong> and <strong>↓</strong>. Press <strong>Enter</strong> from search to play the selection. Outside text fields and other interactive controls, <strong>Space</strong> pauses or resumes playback.</p><p>Use <strong>Ctrl + A</strong> to select available rows. Paste links with <strong>Ctrl + V</strong>. Press <strong>Esc</strong> in the large player to return to the library.</p></details>
+<details><summary>Adjust time, speed and volume</summary><p>Click elapsed time to switch to remaining time. Click again to switch back. Hover over the total duration for an estimated finish time at the current speed.</p><p>Use the speed buttons or scroll over the speed control in quarter steps from 0.25× to 2× where supported. Double-click the speed value to return to 1×. Click the speaker to mute. Scroll over volume for five percentage points per step.</p></details></section>
+<section id="bookmarks"><h3><small>04</small>Save a scene</h3>
+<details><summary>Add a named bookmark</summary><p>Click <strong>Bookmarks</strong> under the player to capture the current second. Give the scene a name and press the plus button. The list shows saved names and times for this video.</p><p>To mark a different moment without interrupting playback, right-click the timeline at that point and choose <strong>Add bookmark</strong>. The captured time stays fixed while you type.</p></details>
+<details><summary>Jump, rename or delete</summary><p>Gold markers appear along the timeline. Hover for a name and timestamp. Click a marker or its entry in Bookmarks to jump there. Right-click a marker to rename or delete it. You can also remove it from the list.</p><p>A bookmark belongs to the video, so opening the same film from another playlist brings back the same marks. With Drive sync enabled, their names and times travel with you.</p></details>
+<details><summary>Correct the timing</summary><p>Drag a marker and watch its timestamp. Release to save the new position while playback continues. For precision, hold <strong>Shift</strong> before you start dragging. Every five pixels move the marker by one second.</p><p>If another bookmark already occupies the destination second, both bookmarks keep their original positions.</p></details></section>
+<section id="personal"><h3><small>05</small>Make it yours</h3>
+<details><summary>Rate in half hearts</summary><p>Five hearts give you ten scoring steps. Click the left or right half of a heart to choose the score. Click your current score again or just to the left of the first heart to clear it. With the hearts focused, use the arrow keys to adjust by one point, <strong>End</strong> for ten and <strong>Home</strong> or <strong>Delete</strong> to clear. You can rate from the table or the player.</p><p>Your score stays separate from YouTube likes. A favorite is a separate choice too, so you can save a film for later without rating it.</p></details>
+<details><summary>Give a video your own title</summary><p>Open <strong>Properties</strong> and enter a personal title. The pencil identifies a manual title. It follows the same video across lists and the queue, and a YouTube refresh leaves it intact. Clear the field to show the YouTube title again.</p><p>Write a personal description, search the genre list by any part of a word and enter a four-digit year from 1800 to 2500. Built-in genres follow the interface language. Your notes remain as you typed them.</p></details>
+<details><summary>Build a queue</summary><p>Use the plus or minus at the end of a row to add or remove a video from the queue. Removing it here leaves the source playlist alone. Queue order survives a restart and syncs across devices when Drive is enabled.</p><p>On a YouTube video page, click the extension icon to bring the link into yAmp. You can also paste several YouTube links together with <strong>Ctrl + V</strong> and choose a destination.</p></details></section>
+<section id="playlists"><h3><small>06</small>Organize Drive playlists</h3>
+<details><summary>Select and move batches</summary><p>Click a row, then use <strong>Ctrl + click</strong> for individual additions or <strong>Shift + click</strong> for a range. <strong>Ctrl + A</strong> selects available rows in the current view. Right-click the selection for the actions supported by its source.</p><p>Drag within a Drive playlist to reorder, or use the up and down buttons. Clear sorting and filters first to see the actual order. Drag to another Drive list to move. Choose <strong>Copy</strong> from the menu to keep the originals. Search the destination picker by typing part of a name.</p></details>
+<details><summary>Avoid duplicate entries</summary><p>Adding a video already in a list skips the extra copy. When moving between Drive lists, an existing destination entry counts as present and the selected entry leaves the source. When importing playlists, yAmp keeps the first occurrence of each video.</p><p>During a background operation, affected rows are locked. You can select free rows and queue another operation. The header shows pending work.</p></details>
+<details><summary>Check availability</summary><p>Use <strong>Check</strong> on a YouTube playlist to inspect that list or all lists. You can stop a running check. Read the status icons and summary below the list. A missing video, a private video and a video blocked from embedding are different cases. Try opening restricted videos on YouTube before removing them.</p><p>Availability reflects the last check. Use the statistics refresh to request updated details when available. A restriction can change later.</p></details></section>
+<section id="trash"><h3><small>07</small>Recover from Trash</h3>
+<details><summary>Restore one video or several</summary><p>Removing a video from a Drive playlist sends the entry to Trash. See its original path and deletion date there. Recent deletions appear first. Click the date heading to change the order.</p><p>When the original Drive lists are available, select one or more rows and use <strong>Restore</strong> to send each back to its original list and position where possible. <strong>Restore to…</strong> lets you choose one Drive playlist for the whole selection. Both actions are also in the right-click menu.</p></details>
+<details><summary>Bring back a playlist</summary><p>Right-click a Drive playlist to rename it or send it to Trash with its contents. Restoring the playlist brings its contents back. Restoring a separately removed video while its playlist is in Trash brings back the list and that video. Other earlier removals stay in Trash.</p><p>If you permanently delete the playlist, separately removed videos remain recoverable. Choose another destination or recreate the old list. yAmp remembers the replacement by ID, even after a rename.</p></details>
+<details><summary>Know what gets deleted</summary><p>Permanent removal affects the selected Trash entries. To permanently remove a single video from an active Drive list’s Trash, right-click it. When deleting a whole playlist permanently, you can choose whether to include its previously removed videos. Read the confirmation before proceeding.</p><p>For older YouTube Trash entries, restore a copy to a Drive playlist. yAmp hides the recovered entry in its own Trash and leaves the original YouTube playlist untouched.</p></details></section>
+<section id="sync"><h3><small>08</small>Keep devices in sync</h3>
+<details><summary>Refresh YouTube deliberately</summary><p>Use <strong>Sync YouTube</strong> to refresh playlist membership and missing or week-old details. Full refreshes have a 15-minute cooldown. Hover over the disabled button to see the wait. The adjacent menu offers a separate statistics refresh for views, likes and availability once a day.</p><p>If YouTube reaches its daily limit, the header shows the reset time. Cached lists remain useful while you wait. Previously fetched titles can expire after 29 days. A manual title stays available independently.</p></details>
+<details><summary>Connect Google Drive</summary><p>Enable sync from the account menu on each device using the same account and channel. The hidden yAmp folder holds Drive playlists, queue order, named bookmarks, progress, history, favorites, scores, personal metadata, Trash recovery details and supported preferences.</p><p>Background sync batches changes. Choose <strong>Sync now</strong> when switching computers. The separate library cache exchange shares cached playlist and video details through Drive. Run it on the source device and then the destination device.</p></details>
+<details><summary>Control your data</summary><p>Without Drive sync, bookmarks and history stay on the device. Scores may also sync through Chrome when extension sync is enabled. Column visibility and order are local to the browser.</p><p>Turning off Drive sync leaves its existing copy on Drive. Sync does not download movies or replace a backup. See the privacy policy for storage, deletion and access controls.</p></details></section></div></div>
+<a class="back" href="#features">↑ Back to the guide</a></section>
   <section class="closing" id="install">
     <div>
       <h2>Get yAmp for Chrome</h2>
