@@ -213,3 +213,34 @@ header:has(.locale){gap:16px}
 }
 html:not(:lang(en)) :is(h1,h2,h3,summary,button,footer,article){overflow-wrap:anywhere}
 html:not(:lang(en)) footer{flex-wrap:wrap}
+
+/* Keep the native picker and keyboard handling on older browsers. */
+.locale{display:flex;justify-content:center;gap:7px;padding-inline:10px;cursor:pointer}
+.locale span[data-code]{font-size:0;display:flex;align-items:center;gap:7px}
+.locale span[data-code]::before{content:attr(data-code);font:650 13px/1 system-ui;letter-spacing:.04em}
+.locale span[data-code]::after{content:"";width:6px;height:6px;border:solid var(--sky);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.locale:has(select:open) span[data-code]::after{transform:translateY(2px) rotate(225deg)}
+@media(min-width:651px){
+ .locale::before{content:"";width:17px;height:17px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2380cdff' stroke-width='1.7'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4.4' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E")}
+}
+@media(max-width:650px){.locale{padding-inline:6px}}
+@supports (appearance:base-select){
+ .locale select,.locale select::picker(select){appearance:base-select}
+ .locale select{opacity:1;background:transparent;border:0;color:transparent;font-size:0;padding:0;outline:none}
+ .locale select::picker-icon{display:none}
+ .locale select::picker(select){
+   inset:auto;top:clamp(0px,anchor(bottom),100% - 88px);right:clamp(10px,anchor(right),100% - 228px);margin:9px 0 0;
+   position-try-fallbacks:flip-inline,flip-block;
+   width:218px;max-width:94vw;max-height:min(450px,calc(100dvh - 138px));overflow-y:auto;
+   padding:6px;border:1px solid #92caff45;border-radius:17px;color:#e3eeff;
+   background:linear-gradient(150deg,#172e4b,#0c192e 65%);box-shadow:0 16px 48px #02091799,inset 0 1px #ffffff0d;
+   font:500 15px/1.35 system-ui,sans-serif;
+ }
+ .locale option{display:flex;align-items:center;gap:12px;border-radius:10px;min-height:44px;padding:8px 12px;cursor:pointer}
+ .locale option::before{content:attr(value);text-transform:uppercase;font:650 11px/1 system-ui;letter-spacing:.06em;color:#9ab3cd;width:20px}
+ .locale option::checkmark{order:1;margin-left:auto;color:var(--sky);font-weight:700}
+ .locale option:hover,.locale option:focus-visible{background:#ffffff12;outline:0}
+ .locale option:checked{background:#389fff30;color:#a1deff}
+ .locale option:checked::before{color:var(--sky)}
+ .locale option:focus-visible{outline:2px solid var(--sky);outline-offset:-2px}
+}
