@@ -6,15 +6,74 @@
   const supported = ['en','uk','ru','it','es','de','fr','ja','zh'];
   const preferred = () => (navigator.languages || [navigator.language])
     .map(l => l.toLowerCase().split('-')[0]).find(l => supported.includes(l)) || 'en';
+  // Match equivalent blocks by structure, including collapsed and filtered topics.
+  const blocks = () => [...document.querySelectorAll([
+    '.hero', '#screens', '#guide-title', '.intro', '.scene', '.finder',
+    '.manual aside', '.chapters h3', 'details summary', 'details p', '.back',
+    '#install h2', '#install p', '.share', 'article h1', 'article h2', 'article p', 'footer'
+  ].join(','))];
+  const topics = () => [...document.querySelectorAll('.chapters details')];
+  const readingLine = () => document.querySelector('header').getBoundingClientRect().bottom + 12;
+
+  function capturePosition() {
+    const line = readingLine();
+    let distance = Infinity;
+    const state = new URLSearchParams();
+    state.set('open', topics().map(topic => topic.open ? '1' : '0').join(''));
+    state.set('slide', [...document.querySelectorAll('.switch button')].findIndex(b => b.ariaPressed === 'true'));
+    if (scrollY <= 1) state.set('edge', 'top');
+    else if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) state.set('edge', 'bottom');
+    else blocks().forEach((block, index) => {
+      if (getComputedStyle(block).position === 'sticky') return;
+      const {top, bottom, height} = block.getBoundingClientRect();
+      if (!height || bottom <= line || top >= innerHeight) return;
+      const gap = Math.max(0, top - line);
+      if (gap >= distance) return;
+      distance = gap;
+      state.set('block', index);
+      state.set('gap', Math.round(gap));
+      state.set('progress', Math.max(0, (line - top) / height).toFixed(4));
+    });
+    return state;
+  }
+
+  function restorePosition(state) {
+    const open = state.get('open') || '';
+    topics().forEach((topic, i) => { topic.open = open[i] === '1'; });
+    const slide = Number(state.get('slide'));
+    if (slide > 0) document.querySelectorAll('.switch button')[slide]?.click();
+    const edge = state.get('edge');
+    if (edge) {
+      window.scrollTo(0, edge === 'bottom' ? document.documentElement.scrollHeight : 0);
+      return;
+    }
+    const block = blocks()[Number(state.get('block'))];
+    if (!block || !state.has('block')) return;
+    const {top, height} = block.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, Number(state.get('progress')) || 0));
+    const gap = Math.min(innerHeight, Math.max(0, Number(state.get('gap')) || 0));
+    window.scrollBy(0, top + height * progress - readingLine() - gap);
+  }
+
+  // A one-use fragment works even with storage disabled. Remove it before
+  // the browser can jump to an older chapter link during navigation.
+  const returning = location.hash.startsWith('#reading=');
+  const position = returning ? new URLSearchParams(location.hash.slice(9)) : null;
+  if (returning) history.replaceState(history.state, '', location.href.split('#')[0]);
+
   function switchTo(lang, manual) {
     if (lang === current) return;
     const file = location.protocol === 'file:' ? 'index.html' : '';
     const url = new URL((lang === 'en' ? '' : lang + '/') + page + file, root);
     if (manual && lang === 'en') url.search = '?lang=en';
-    url.hash = location.hash;
+    if (manual) {
+      const state = capturePosition();
+      if (location.hash) state.set('link', location.hash);
+      url.hash = 'reading=' + state;
+    } else url.hash = location.hash;
     location.replace(url);
   }
-  if (current === 'en' && new URLSearchParams(location.search).get('lang') !== 'en') {
+  if (!returning && current === 'en' && new URLSearchParams(location.search).get('lang') !== 'en') {
     let saved;
     try { saved = localStorage.getItem(key); } catch {}
     switchTo(supported.includes(saved) ? saved : preferred(), false);
@@ -22,6 +81,13 @@
   document.addEventListener('DOMContentLoaded', () => {
     const select = document.querySelector('#language');
     select.value = current;
+    if (position) {
+      restorePosition(position);
+      const link = position.get('link');
+      if (link?.startsWith('#')) window.addEventListener('pageshow', () => {
+        history.replaceState(history.state, '', link);
+      }, {once: true});
+    }
     select.onchange = () => {
       try { localStorage.setItem(key, select.value); } catch {}
       switchTo(select.value, true);
