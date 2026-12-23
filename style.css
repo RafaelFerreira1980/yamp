@@ -258,3 +258,20 @@ header .get[aria-current]{box-shadow:0 0 0 3px #78ccff66}
  header .brand{font-size:16px}
  header .brand img{width:26px;height:26px}
 }
+
+.siteFoot{justify-content:space-between;gap:20px 36px;position:relative;padding:26px 0 34px;border:0;text-align:left;line-height:1.55}
+.siteFoot::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,#74cbff7a,#83bdef30 60%,#ffbf4b55)}
+.footAbout,.footLinks{display:flex;align-items:center}
+.footAbout{gap:14px;flex:1 1 300px;max-width:445px}
+.footAbout img{display:block}
+.footLinks{flex-wrap:wrap;gap:2px 24px}
+.footLinks a{padding:10px 0;color:#c4d9ef;transition:color .16s}
+.footLinks a:hover,.footLinks a[aria-current]{color:var(--sky)}
+.footLinks a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+.siteFoot a:focus-visible{outline:2px solid var(--sky);outline-offset:4px}
+@media(max-width:940px){
+ .siteFoot{flex-direction:column;gap:12px;text-align:center}
+ .footAbout{flex:none;flex-direction:column;gap:6px}
+ .footLinks{justify-content:center;gap:0 20px}
+}
+@media(max-width:520px){.footLinks{flex-direction:column}.footLinks a{padding:11px 0}}

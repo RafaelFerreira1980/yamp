@@ -86,11 +86,31 @@
     navigation.onclick=()=>setNav(false);
     if(!page){
       const links=[...navigation.querySelectorAll('a[href^="#"]'),document.querySelector('header .get')];
-      const mark=()=>links.forEach(link=>{
-        if(location.hash===link.hash)link.setAttribute('aria-current','location');
-        else link.removeAttribute('aria-current');
-      });
-      window.addEventListener('hashchange',mark,{signal});
+      const sections=links.map(link=>document.getElementById(link.hash.slice(1)));
+      const bar=navigation.closest('header');
+      let frame=0,active=-1;
+      function mark(){
+        frame=0;
+        const line=bar.getBoundingClientRect().bottom+innerHeight*.22;
+        const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+        let next=-1;
+        if(scrollY>1)sections.forEach((section,i)=>{
+          if(section&&(bottom||section.getBoundingClientRect().top<=line))next=i;
+        });
+        if(next===active)return;
+        links[active]?.removeAttribute('aria-current');
+        links[next]?.setAttribute('aria-current','location');
+        active=next;
+      }
+      const schedule=()=>{if(!frame)frame=requestAnimationFrame(mark)};
+      for(const event of ['scroll','resize','pageshow','hashchange'])
+        window.addEventListener(event,schedule,{passive:true,signal});
+      const observer=new ResizeObserver(schedule);
+      for(const section of document.querySelectorAll('main > section,header'))observer.observe(section);
+      signal.addEventListener('abort',()=>{
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+      },{once:true});
       mark();
     }
     document.addEventListener('keydown',e=>{
