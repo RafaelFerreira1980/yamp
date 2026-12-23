@@ -7,6 +7,36 @@ const image = viewer.querySelector('img');
 const tools = viewer.querySelectorAll('.tools button');
 const zoom = viewer.querySelector('.scroll button');
 let current = 0;
+const layer=document.querySelector('.pins');
+const pins=[...layer.querySelectorAll('.pin')];
+const tip=layer.querySelector('.pinText');
+let pinned=null;
+function closeTip(){
+  pinned=null;
+  tip.hidden=true;
+  pins.forEach(pin=>pin.setAttribute('aria-expanded','false'));
+}
+function showTip(pin){
+  tip.hidden=false;
+  tip.textContent=pin.getAttribute('aria-label');
+  pins.forEach(p=>p.setAttribute('aria-expanded',String(p===pin)));
+  const half=tip.offsetWidth/2+5;
+  tip.style.left=Math.max(half,Math.min(layer.clientWidth-half,pin.offsetLeft))+'px';
+  tip.classList.toggle('below',pin.offsetTop<tip.offsetHeight+24);
+  tip.style.top=pin.style.top;
+}
+for(const pin of pins){
+  pin.onpointerenter=e=>{if(e.pointerType==='mouse'&&!pinned)showTip(pin)};
+  pin.onpointerleave=()=>{if(!pinned)closeTip()};
+  pin.onfocus=()=>{if(pin.matches(':focus-visible'))showTip(pin)};
+  pin.onblur=closeTip;
+  pin.onclick=()=>{if(pinned===pin)closeTip();else{pinned=pin;showTip(pin)}};
+}
+window.addEventListener('resize',closeTip,{signal});
+document.addEventListener('pointerdown',e=>{if(!layer.contains(e.target))closeTip()},{signal});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTip()},{signal});
+pins.forEach(pin=>pin.hidden=Number(pin.dataset.slide)!==0);
+
 
 function magnify(enabled) {
   zoom.setAttribute('aria-pressed', String(enabled));
@@ -19,6 +49,8 @@ function select(index) {
     button.setAttribute('aria-pressed', String(i === current));
     panels[i].hidden = i !== current;
   });
+  closeTip();
+  pins.forEach(pin=>pin.hidden=Number(pin.dataset.slide)!==current);
   const preview = panels[current].querySelector('img');
   viewer.querySelector('strong').textContent = choices[current].textContent;
   image.src = preview.src;

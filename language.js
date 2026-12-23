@@ -85,8 +85,8 @@
     hamburger.onclick=()=>setNav(hamburger.getAttribute('aria-expanded')!=='true');
     navigation.onclick=()=>setNav(false);
     if(!page){
-      const links=[...navigation.querySelectorAll('a[href^="#"]'),document.querySelector('header .get')];
-      const sections=links.map(link=>document.getElementById(link.hash.slice(1)));
+      const links=[navigation.querySelector('a[href="#screens"]'),navigation.querySelector('a[href$="guide/"]'),document.querySelector('header .get')];
+      const sections=['screens','preview','install'].map(id=>document.getElementById(id));
       const bar=navigation.closest('header');
       let frame=0,active=-1;
       function mark(){
@@ -123,6 +123,29 @@
       if(!navigation.contains(e.target)&&!hamburger.contains(e.target))setNav(false);
     },{signal});
   }
+  function bindReading(signal){
+    const button=document.querySelector('.up');
+    const header=document.querySelector('header');
+    let frame=0;
+    function update(){
+      frame=0;
+      const max=document.documentElement.scrollHeight-innerHeight;
+      header.style.setProperty('--read',max>0?Math.min(1,Math.max(0,scrollY/max)):0);
+      button.hidden=scrollY<innerHeight*1.25;
+    }
+    button.onclick=()=>{
+      const motion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({top:0,behavior:motion?'instant':'smooth'});
+      header.querySelector('.brand').focus({preventScroll:true});
+    };
+    function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+    window.addEventListener('scroll',schedule,{signal,passive:true});
+    window.addEventListener('resize',schedule,{signal});
+    const watcher=new ResizeObserver(schedule);
+    watcher.observe(document.body);
+    signal.addEventListener('abort',()=>{watcher.disconnect();cancelAnimationFrame(frame)},{once:true});
+    update();
+  }
   let listeners;
   function bindPage() {
     listeners?.abort();
@@ -130,8 +153,9 @@
     bindNavigation(listeners.signal);
     if (!page) {
       initGallery(listeners.signal);
-      initGuide();
     }
+    if(!page||page==='guide/')initGuide(listeners.signal);
+    bindReading(listeners.signal);
     const select = document.querySelector('#language');
     select.value = document.documentElement.lang;
     select.onchange = () => changeLanguage(select);
@@ -158,7 +182,7 @@
         if (response.ok) {
           const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
           if (doc.documentElement.lang === lang && doc.querySelector('script[data-page]')?.dataset.page === page &&
-              doc.querySelector('#language') && doc.querySelector(page ? 'article' : '#features')) next = doc;
+              doc.querySelector('#language') && doc.querySelector(!page ? '#preview' : page==='guide/' ? '#features' : 'article')) next = doc;
         }
       } catch { /* Fall back to normal navigation below. */ }
     }
@@ -191,7 +215,15 @@
       const url = destination(lang);
       url.hash = location.hash;
       location.replace(url);
+      return;
     }
+  }
+  if(!page && /^#(features|start|library|playback|bookmarks|personal|playlists|trash|sync|faq|how-[a-z-]+)$/.test(location.hash)){
+    const target=new URL('guide/'+(location.protocol==='file:'?'index.html':''),location.href);
+    target.search=location.search;
+    target.hash=location.hash;
+    location.replace(target);
+    return;
   }
   document.addEventListener('DOMContentLoaded', () => {
     bindPage();
