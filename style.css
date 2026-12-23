@@ -244,3 +244,17 @@ html:not(:lang(en)) footer{flex-wrap:wrap}
  .locale option:checked::before{color:var(--sky)}
  .locale option:focus-visible{outline:2px solid var(--sky);outline-offset:-2px}
 }
+
+header .get,header nav a{white-space:nowrap}
+header a:focus-visible{outline:2px solid var(--sky);outline-offset:4px}
+header #mainNav a[aria-current]{color:#98dfff;text-decoration:underline;text-decoration-color:#63c3ff;text-underline-offset:7px;text-decoration-thickness:2px}
+header .get[aria-current]{box-shadow:0 0 0 3px #78ccff66}
+@media(min-width:1121px){header nav{gap:clamp(14px,1.45vw,24px)}}
+@media(max-width:1120px){header #mainNav a[aria-current]{background:#6bc4ff1c;text-decoration:none}}
+@media(max-width:380px){
+ header:has(.locale){gap:4px}
+ header .get{font-size:11px;padding:9px 6px}
+ header .locale{padding-inline:4px}
+ header .brand{font-size:16px}
+ header .brand img{width:26px;height:26px}
+}

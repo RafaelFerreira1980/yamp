@@ -64,27 +64,6 @@ zoom.onclick = event => {
   }
 };
 
-const hamburger=document.querySelector('.hamburger');
-const navigation=document.querySelector('#mainNav');
-const small=matchMedia('(max-width:1120px)');
-function setNav(open){
-  hamburger.hidden=!small.matches;
-  hamburger.setAttribute('aria-expanded',String(open));
-  hamburger.setAttribute('aria-label',open?labels[6]:labels[7]);
-}
-setNav(false);
-small.addEventListener('change',()=>setNav(false),{signal});
-hamburger.onclick=()=>setNav(hamburger.getAttribute('aria-expanded')!=='true');
-navigation.onclick=()=>setNav(false);
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&hamburger.getAttribute('aria-expanded')==='true'){
-    setNav(false);
-    hamburger.focus();
-  }
-},{signal});
-for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{
-  if(!navigation.contains(e.target)&&!hamburger.contains(e.target))setNav(false);
-},{signal});
 const copyLink=document.querySelector('#copyLink');
 copyLink.hidden=!navigator.clipboard;
 let resetCopy;

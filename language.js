@@ -70,10 +70,44 @@
     return new URL((lang === 'en' ? '' : lang + '/') + page + file, root);
   }
 
+  function bindNavigation(signal) {
+    const labels=siteLabels[document.documentElement.lang];
+    const hamburger=document.querySelector('.hamburger');
+    const navigation=document.querySelector('#mainNav');
+    const small=matchMedia('(max-width:1120px)');
+    function setNav(open){
+      hamburger.hidden=!small.matches;
+      hamburger.setAttribute('aria-expanded',String(open));
+      hamburger.setAttribute('aria-label',open?labels[6]:labels[7]);
+    }
+    setNav(false);
+    small.addEventListener('change',()=>setNav(false),{signal});
+    hamburger.onclick=()=>setNav(hamburger.getAttribute('aria-expanded')!=='true');
+    navigation.onclick=()=>setNav(false);
+    if(!page){
+      const links=[...navigation.querySelectorAll('a[href^="#"]'),document.querySelector('header .get')];
+      const mark=()=>links.forEach(link=>{
+        if(location.hash===link.hash)link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+      window.addEventListener('hashchange',mark,{signal});
+      mark();
+    }
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&hamburger.getAttribute('aria-expanded')==='true'){
+        setNav(false);
+        hamburger.focus();
+      }
+    },{signal});
+    for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{
+      if(!navigation.contains(e.target)&&!hamburger.contains(e.target))setNav(false);
+    },{signal});
+  }
   let listeners;
   function bindPage() {
     listeners?.abort();
     listeners = new AbortController();
+    bindNavigation(listeners.signal);
     if (!page) {
       initGallery(listeners.signal);
       initGuide();
@@ -88,6 +122,11 @@
     if (lang === document.documentElement.lang || !supported.includes(lang)) return;
     const url = destination(lang);
     if (lang === 'en') url.search = '?lang=en';
+    if(page==='landing'){
+      try{localStorage.setItem(key,lang)}catch{}
+      location.assign(new URL(lang==='en'?'./?lang=en':lang+'/',root));
+      return;
+    }
     select.disabled = true;
     try { localStorage.setItem(key, lang); } catch {}
     // Keep the current document and scroll container alive while loading.
@@ -124,7 +163,7 @@
     document.querySelector('#language').focus({preventScroll:true});
   }
 
-  if (!returning && current === 'en' && new URLSearchParams(location.search).get('lang') !== 'en') {
+  if (page !== 'landing' && !returning && current === 'en' && new URLSearchParams(location.search).get('lang') !== 'en') {
     let saved;
     try { saved = localStorage.getItem(key); } catch {}
     const lang = supported.includes(saved) ? saved : preferred();
